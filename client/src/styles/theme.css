@@ -1,0 +1,34 @@
+:root{
+
+  --primary:#C8743B;
+  --primary-hover:#A85F2E;
+
+  --background:#FFF8F2;
+
+  --surface:#FFFFFF;
+
+  --text:#1F2937;
+
+  --muted:#6B7280;
+
+  --border:#E5E7EB;
+
+  --radius:18px;
+
+}
+
+body{
+
+  font-family:'Poppins',sans-serif;
+
+  background:var(--background);
+
+  color:var(--text);
+
+}
+
+.heading{
+
+  font-family:'Playfair Display',serif;
+
+}
