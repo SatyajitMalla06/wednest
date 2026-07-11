@@ -1,6 +1,7 @@
 const cloudinary = require("../config/cloudinary");
 const streamifier = require("streamifier");
 
+
 const uploadImage = async (req, res) => {
   try {
     if (!req.file) {
