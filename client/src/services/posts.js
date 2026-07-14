@@ -14,7 +14,19 @@ export const createPost = async (postData, token) => {
 
   return response.data;
 };
+export const toggleLike = async (postId, token) => {
+  const response = await api.post(
+    `/posts/${postId}/like`,
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
 
+  return response.data;
+};
 export const uploadImage = async (image, token) => {
   const formData = new FormData();
 
