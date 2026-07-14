@@ -1,4 +1,5 @@
 import { useState } from "react";
+import CommentModal from "./CommentModal";
 import { Heart, MessageCircle, Share2, MapPin } from "lucide-react";
 
 import Card from "../ui/Card";
@@ -13,6 +14,7 @@ const [likes, setLikes] = useState(post.likes?.length || 0);
 const [liked, setLiked] = useState(
   post.likes?.includes(user?._id)
 );
+const [commentOpen, setCommentOpen] = useState(false);
 const handleLike = async () => {
   if (!token) {
     alert("Please login first.");
@@ -118,13 +120,14 @@ const handleLike = async () => {
   <span>{likes}</span>
 </button>
 
-          <button className="flex items-center gap-2 rounded-xl px-3 py-2 transition hover:bg-blue-50">
+          <button
+  onClick={() => setCommentOpen(true)}
+  className="flex items-center gap-2 rounded-xl px-3 py-2 transition hover:bg-blue-50 hover:text-blue-600"
+>
+  <MessageCircle size={20} />
 
-            <MessageCircle size={20} />
-
-            <span>{post.commentsCount || 0}</span>
-
-          </button>
+  <span>{post.commentsCount || 0}</span>
+</button>
 
           <button className="rounded-xl p-2 transition hover:bg-gray-100">
 
@@ -135,7 +138,11 @@ const handleLike = async () => {
         </div>
 
       </div>
-
+    <CommentModal
+  postId={post._id}
+  open={commentOpen}
+  onClose={() => setCommentOpen(false)}
+/>
     </Card>
   );
 }
