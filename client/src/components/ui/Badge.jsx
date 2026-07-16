@@ -1,27 +1,27 @@
+import clsx from "clsx";
+
+const variants = {
+  primary: "bg-[#F5EBDD] text-[#C8743B]",
+
+  success: "bg-green-100 text-green-700",
+
+  warning: "bg-yellow-100 text-yellow-700",
+
+  danger: "bg-red-100 text-red-700",
+};
+
 export default function Badge({
   children,
-  color = "primary",
+  variant = "primary",
   className = "",
 }) {
-  const colors = {
-    primary: "bg-[#F4E7DA] text-[#C8743B]",
-    success: "bg-green-100 text-green-700",
-    dark: "bg-gray-900 text-white",
-  };
-
   return (
     <span
-      className={`
-        inline-flex
-        items-center
-        rounded-full
-        px-4
-        py-2
-        text-sm
-        font-medium
-        ${colors[color]}
-        ${className}
-      `}
+      className={clsx(
+        "rounded-full px-3 py-1 text-xs font-semibold",
+        variants[variant],
+        className
+      )}
     >
       {children}
     </span>

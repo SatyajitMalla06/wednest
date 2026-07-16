@@ -25,9 +25,10 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-md">
       <Container>
         <div className="flex h-20 items-center justify-between">
-
+          {/* Logo */}
           <Logo />
 
+          {/* Navigation */}
           <nav className="hidden items-center gap-8 md:flex">
             <Link
               to="/home"
@@ -65,17 +66,15 @@ export default function Navbar() {
             </a>
           </nav>
 
+          {/* Right Side */}
           <div className="hidden items-center gap-3 md:flex">
-
             {user ? (
               <>
                 <span className="font-medium text-gray-700">
                   👤 {user.fullName}
                 </span>
 
-                <Button
-                  onClick={() => navigate("/create-post")}
-                >
+                <Button onClick={() => navigate("/create-post")}>
                   + Create Post
                 </Button>
 
@@ -95,23 +94,20 @@ export default function Navbar() {
                   Login
                 </Button>
 
-                <Button
-                  onClick={() => navigate("/register")}
-                >
+                <Button onClick={() => navigate("/register")}>
                   Join Free
                 </Button>
               </>
             )}
-
           </div>
 
+          {/* Mobile Menu */}
           <button
             className="md:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             <Menu size={30} />
           </button>
-
         </div>
       </Container>
 
