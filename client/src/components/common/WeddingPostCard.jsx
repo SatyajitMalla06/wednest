@@ -39,14 +39,14 @@ const handleLike = async () => {
       <div className="relative">
 
         <img
-          src={
-            post.images?.length
-              ? post.images[0]
-              : "https://via.placeholder.com/600x400?text=Wedding+Photo"
-          }
-          alt={post.caption}
-          className="h-80 w-full object-cover"
-        />
+  src={
+    post.images?.length
+      ? post.images[0]
+      : "/placeholder.jpg"
+  }
+  alt={post.caption}
+  className="h-80 w-full object-cover"
+/>
 
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold shadow">
           💍 {post.weddingType}
